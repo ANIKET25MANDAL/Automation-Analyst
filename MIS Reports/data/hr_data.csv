@@ -1,0 +1,26 @@
+Emp ID,Name,Department,Designation,Join Date,Salary,Leave Balance,Status,Appraisal Due
+EMP001,Raj Kumar,Sales,Senior Executive,2019-03-15,55000,8,Active,2026-07-15
+EMP002,Priya Sharma,Sales,Sales Manager,2017-06-01,85000,12,Active,2026-08-01
+EMP003,Amit Mehta,IT,System Administrator,2020-01-10,62000,5,Active,2026-06-25
+EMP004,Sara Lal,HR,HR Executive,2021-04-20,48000,10,Active,2026-09-10
+EMP005,Rahul Patel,Sales,Sales Executive,2022-07-05,42000,2,Active,2026-07-05
+EMP006,Neha Singh,Finance,Finance Analyst,2018-11-12,58000,15,Active,2026-10-12
+EMP007,Vikram Das,Operations,Operations Lead,2016-08-25,72000,7,Active,2026-06-28
+EMP008,Anjali Roy,IT,Developer,2023-02-14,52000,9,Active,2026-12-14
+EMP009,Suresh Nair,Production,Production Supervisor,2015-05-30,65000,4,Active,2026-07-30
+EMP010,Meena Joshi,HR,HR Manager,2014-09-18,92000,18,Active,2026-11-18
+EMP011,Deepak Rao,Finance,CFO,2012-01-05,145000,20,Active,2026-08-05
+EMP012,Kavita Shah,Sales,Sales Executive,2023-06-01,40000,1,Active,2026-06-30
+EMP013,Arun Pillai,IT,IT Manager,2018-03-22,88000,11,Active,2026-09-22
+EMP014,Sunita Gupta,Operations,Logistics Manager,2019-07-14,68000,6,Active,2026-10-14
+EMP015,Rohan Verma,Production,Quality Inspector,2021-11-08,45000,3,Active,2026-07-08
+EMP016,Pooja Iyer,Finance,Accountant,2020-05-19,50000,8,Active,2026-08-19
+EMP017,Kiran Bose,Sales,Regional Head,2013-02-28,110000,14,Active,2026-06-20
+EMP018,Tarun Malik,IT,Network Engineer,2022-09-01,56000,7,Active,2026-12-01
+EMP019,Divya Nair,HR,Recruiter,2023-01-15,38000,2,Active,2026-06-25
+EMP020,Sameer Kulkarni,Production,Plant Manager,2011-04-10,125000,16,Active,2026-09-10
+EMP021,Rina Chatterjee,Operations,Analyst,2024-03-01,36000,4,Active,2026-09-01
+EMP022,Mohan Das,Sales,Sales Executive,2021-08-20,41000,0,Resigned,2026-05-20
+EMP023,Lata Menon,Finance,Finance Executive,2022-12-10,46000,6,Active,2026-12-10
+EMP024,Jatin Saxena,IT,Support Engineer,2023-07-22,44000,5,Active,2026-07-22
+EMP025,Sonia Reddy,HR,HR Executive,2020-10-05,49000,9,Active,2026-10-05

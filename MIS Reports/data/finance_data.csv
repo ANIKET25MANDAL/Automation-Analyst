@@ -1,0 +1,26 @@
+Date,Voucher No,Type,Department,Account Head,Amount,Tax,Net Amount,Approved By,Status
+2026-06-01,VCH-001,Income,Sales,Product Revenue,225000,0,225000,Deepak Rao,Approved
+2026-06-01,VCH-002,Expense,IT,Software Licenses,45000,8100,53100,Deepak Rao,Approved
+2026-06-01,VCH-003,Expense,HR,Salaries,850000,0,850000,Deepak Rao,Approved
+2026-06-02,VCH-004,Income,Sales,Product Revenue,370000,0,370000,Deepak Rao,Approved
+2026-06-02,VCH-005,Expense,Operations,Logistics,32000,5760,37760,Meena Joshi,Approved
+2026-06-02,VCH-006,Expense,Production,Raw Materials,185000,33300,218300,Deepak Rao,Approved
+2026-06-03,VCH-007,Income,Services,Consulting Revenue,125000,0,125000,Deepak Rao,Approved
+2026-06-03,VCH-008,Expense,IT,Cloud Infrastructure,78000,14040,92040,Arun Pillai,Approved
+2026-06-03,VCH-009,Income,Sales,Product Revenue,285000,0,285000,Deepak Rao,Approved
+2026-06-04,VCH-010,Expense,Sales,Travel & Conveyance,18500,3330,21830,Kiran Bose,Approved
+2026-06-04,VCH-011,Income,Sales,Product Revenue,108000,0,108000,Deepak Rao,Approved
+2026-06-04,VCH-012,Expense,Administration,Office Supplies,12000,2160,14160,Meena Joshi,Pending
+2026-06-05,VCH-013,Income,Sales,Product Revenue,315000,0,315000,Deepak Rao,Approved
+2026-06-05,VCH-014,Expense,Production,Maintenance,42000,7560,49560,Sameer Kulkarni,Approved
+2026-06-06,VCH-015,Income,Software,License Revenue,240000,0,240000,Deepak Rao,Approved
+2026-06-06,VCH-016,Expense,HR,Training & Development,28000,5040,33040,Meena Joshi,Pending
+2026-06-07,VCH-017,Income,Sales,Product Revenue,185000,0,185000,Deepak Rao,Approved
+2026-06-07,VCH-018,Expense,IT,Hardware Purchase,95000,17100,112100,Arun Pillai,Approved
+2026-06-08,VCH-019,Income,Services,Support Revenue,96000,0,96000,Deepak Rao,Approved
+2026-06-08,VCH-020,Expense,Operations,Utility Bills,22000,3960,25960,Sunita Gupta,Approved
+2026-06-09,VCH-021,Income,Sales,Product Revenue,154000,0,154000,Deepak Rao,Approved
+2026-06-09,VCH-022,Expense,Administration,Rent,120000,0,120000,Deepak Rao,Approved
+2026-06-10,VCH-023,Income,Sales,Product Revenue,420000,0,420000,Deepak Rao,Approved
+2026-06-10,VCH-024,Expense,Production,Raw Materials,210000,37800,247800,Sameer Kulkarni,Pending
+2026-06-11,VCH-025,Income,Sales,Product Revenue,490000,0,490000,Deepak Rao,Approved

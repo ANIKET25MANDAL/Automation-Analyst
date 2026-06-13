@@ -1,0 +1,26 @@
+Date,Rep Name,Region,Product,Category,Qty,Unit Price,Total,Status
+2026-06-01,Raj Kumar,North,Laptop Pro,Electronics,5,45000,225000,Approved
+2026-06-01,Priya Sharma,South,Office Suite,Software,12,8500,102000,Approved
+2026-06-02,Amit Mehta,East,Server X200,Hardware,2,185000,370000,Approved
+2026-06-02,Sara Lal,West,Cloud Support,Services,8,15000,120000,Pending
+2026-06-02,Rahul Patel,Central,Tablet Z10,Electronics,10,22000,220000,Approved
+2026-06-03,Raj Kumar,North,Monitor HD,Electronics,15,12000,180000,Approved
+2026-06-03,Priya Sharma,South,ERP License,Software,3,95000,285000,Approved
+2026-06-04,Amit Mehta,East,Network Switch,Hardware,6,18000,108000,Approved
+2026-06-04,Sara Lal,West,Consulting,Services,5,25000,125000,Approved
+2026-06-04,Rahul Patel,Central,Laptop Pro,Electronics,4,45000,180000,Pending
+2026-06-05,Neha Singh,North,Keyboard Set,Electronics,30,2500,75000,Approved
+2026-06-05,Vikram Das,South,CRM Software,Software,2,120000,240000,Approved
+2026-06-06,Raj Kumar,North,Cloud Support,Services,6,15000,90000,Approved
+2026-06-06,Priya Sharma,South,Tablet Z10,Electronics,7,22000,154000,Approved
+2026-06-07,Amit Mehta,East,Server X200,Hardware,1,185000,185000,Approved
+2026-06-07,Sara Lal,West,Office Suite,Software,20,8500,170000,Approved
+2026-06-08,Rahul Patel,Central,Monitor HD,Electronics,8,12000,96000,Approved
+2026-06-08,Neha Singh,North,ERP License,Software,1,95000,95000,Pending
+2026-06-09,Vikram Das,South,Consulting,Services,4,25000,100000,Approved
+2026-06-09,Raj Kumar,North,Network Switch,Hardware,3,18000,54000,Approved
+2026-06-10,Priya Sharma,South,Laptop Pro,Electronics,6,45000,270000,Approved
+2026-06-10,Amit Mehta,East,Cloud Support,Services,10,15000,150000,Approved
+2026-06-10,Sara Lal,West,Tablet Z10,Electronics,5,22000,110000,Approved
+2026-06-11,Rahul Patel,Central,CRM Software,Software,1,120000,120000,Approved
+2026-06-11,Neha Singh,North,Server X200,Hardware,2,185000,370000,Approved

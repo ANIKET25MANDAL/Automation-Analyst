@@ -1,0 +1,26 @@
+Ticket ID,Date,Customer,Issue Type,Priority,Assigned To,Status,Resolution,TAT (Days),Satisfaction
+TKT-001,2026-06-01,Infosys Ltd,Technical,Critical,Amit Mehta,Resolved,Server restarted and patch applied,1,5
+TKT-002,2026-06-01,TCS Corp,Billing,High,Neha Singh,Resolved,Invoice corrected and resent,2,4
+TKT-003,2026-06-02,Wipro Ltd,Technical,Medium,Jatin Saxena,Resolved,Driver updated,3,4
+TKT-004,2026-06-02,HCL Tech,General,Low,Sara Lal,Closed,FAQ provided,1,5
+TKT-005,2026-06-02,Reliance Ind,Complaint,Critical,Amit Mehta,Escalated,,3,
+TKT-006,2026-06-03,HDFC Bank,Technical,High,Jatin Saxena,Resolved,Network config fixed,2,5
+TKT-007,2026-06-03,ICICI Bank,Billing,Medium,Neha Singh,Resolved,Refund processed,4,3
+TKT-008,2026-06-04,Axis Bank,Technical,Low,Tarun Malik,Resolved,Password reset,1,5
+TKT-009,2026-06-04,SBI,Complaint,High,Amit Mehta,In Progress,,2,
+TKT-010,2026-06-04,Tata Motors,General,Medium,Sara Lal,Resolved,Documentation sent,2,4
+TKT-011,2026-06-05,Mahindra,Technical,Critical,Jatin Saxena,Resolved,Emergency patch deployed,1,5
+TKT-012,2026-06-05,Bajaj Auto,Billing,Low,Neha Singh,Closed,Credit note issued,3,4
+TKT-013,2026-06-06,Maruti Suzuki,Feedback,Low,Sara Lal,Closed,Acknowledged,1,5
+TKT-014,2026-06-06,Hero Moto,Technical,High,Tarun Malik,Resolved,Firewall rule updated,2,4
+TKT-015,2026-06-07,ITC Ltd,Complaint,Critical,Amit Mehta,Escalated,,4,
+TKT-016,2026-06-07,Godrej,Technical,Medium,Jatin Saxena,In Progress,,3,
+TKT-017,2026-06-08,Hindustan Unilever,Billing,High,Neha Singh,Resolved,Payment reconciled,1,5
+TKT-018,2026-06-08,Nestle India,Technical,Low,Tarun Malik,Resolved,Software reinstalled,2,4
+TKT-019,2026-06-09,Dabur,General,Medium,Sara Lal,Open,,1,
+TKT-020,2026-06-09,Marico,Technical,High,Amit Mehta,Open,,2,
+TKT-021,2026-06-10,Emami,Complaint,Critical,Jatin Saxena,Open,,1,
+TKT-022,2026-06-10,Pidilite,Billing,Medium,Neha Singh,In Progress,,2,
+TKT-023,2026-06-11,Asian Paints,Technical,High,Tarun Malik,Open,,1,
+TKT-024,2026-06-11,Berger Paints,General,Low,Sara Lal,Open,,1,
+TKT-025,2026-06-11,Kansai Nerolac,Feedback,Low,Neha Singh,Open,,1,

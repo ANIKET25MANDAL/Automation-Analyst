@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Analytics Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #333; }
+  header { background: linear-gradient(135deg, #1565C0, #0D47A1); color: white; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { font-size: 1.4rem; }
+  header span { font-size: 0.85rem; opacity: 0.8; }
+  nav { background: #1976D2; display: flex; gap: 0; overflow-x: auto; }
+  nav button { background: none; border: none; color: rgba(255,255,255,0.8); padding: 10px 20px; cursor: pointer; font-size: 0.85rem; white-space: nowrap; transition: all 0.2s; }
+  nav button.active, nav button:hover { background: rgba(255,255,255,0.15); color: white; border-bottom: 3px solid white; }
+  .page { display: none; padding: 20px; }
+  .page.active { display: block; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .kpi-card { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 4px solid #1565C0; }
+  .kpi-card .label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+  .kpi-card .value { font-size: 1.6rem; font-weight: 700; margin: 4px 0; }
+  .kpi-card .trend { font-size: 0.78rem; }
+  .trend.up { color: #2e7d32; } .trend.down { color: #c62828; }
+  .chart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 20px; }
+  .chart-card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .chart-card h3 { font-size: 0.9rem; color: #555; margin-bottom: 14px; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+  .chart-wrap { position: relative; height: 220px; }
+  .health-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+  .green { background: #e8f5e9; color: #2e7d32; }
+  .yellow { background: #fff8e1; color: #f57f17; }
+  .red { background: #ffebee; color: #c62828; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th { background: #1565C0; color: white; padding: 8px 12px; text-align: left; }
+  td { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; }
+  tr:hover td { background: #f5f5f5; }
+  .status-badge { padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+  .status-approved { background: #e8f5e9; color: #2e7d32; }
+  .status-pending { background: #fff8e1; color: #f57f17; }
+  .status-rejected { background: #ffebee; color: #c62828; }
+  @media (max-width: 600px) { .chart-grid { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📊 Business Analytics Dashboard</h1>
+  <span id="clock"></span>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('management')">🏢 Management</button>
+  <button onclick="showPage('sales')">💰 Sales</button>
+  <button onclick="showPage('service')">🎫 Service</button>
+  <button onclick="showPage('hr')">👥 HR</button>
+  <button onclick="showPage('finance')">💳 Finance</button>
+  <button onclick="showPage('inventory')">📦 Inventory</button>
+  <button onclick="showPage('production')">⚙ Production</button>
+</nav>
+
+<!-- MANAGEMENT PAGE -->
+<div id="management" class="page active">
+  <div class="kpi-grid">
+    <div class="kpi-card" style="border-color:#1565C0">
+      <div class="label">YTD Revenue</div>
+      <div class="value" id="kpi-revenue">₹0</div>
+      <div class="trend up" id="kpi-revenue-trend">▲ 0% vs LY</div>
+    </div>
+    <div class="kpi-card" style="border-color:#2e7d32">
+      <div class="label">Business Health</div>
+      <div class="value" id="kpi-health">--</div>
+      <div class="trend" id="kpi-health-label"></div>
+    </div>
+    <div class="kpi-card" style="border-color:#e65100">
+      <div class="label">Open Tickets</div>
+      <div class="value" id="kpi-tickets">0</div>
+      <div class="trend" id="kpi-tickets-trend">Service</div>
+    </div>
+    <div class="kpi-card" style="border-color:#4a148c">
+      <div class="label">Net Profit</div>
+      <div class="value" id="kpi-profit">₹0</div>
+      <div class="trend up">This Month</div>
+    </div>
+    <div class="kpi-card" style="border-color:#b71c1c">
+      <div class="label">Out of Stock</div>
+      <div class="value" id="kpi-oos">0</div>
+      <div class="trend down">Items</div>
+    </div>
+    <div class="kpi-card" style="border-color:#006064">
+      <div class="label">Avg Efficiency</div>
+      <div class="value" id="kpi-eff">0%</div>
+      <div class="trend">Production</div>
+    </div>
+  </div>
+  <div class="chart-grid">
+    <div class="chart-card"><h3>Monthly Revenue Trend</h3><div class="chart-wrap"><canvas id="revenueChart"></canvas></div></div>
+    <div class="chart-card"><h3>Department Performance</h3><div class="chart-wrap"><canvas id="deptChart"></canvas></div></div>
+    <div class="chart-card"><h3>Revenue by Region</h3><div class="chart-wrap"><canvas id="regionChart"></canvas></div></div>
+    <div class="chart-card"><h3>Ticket Status Distribution</h3><div class="chart-wrap"><canvas id="ticketChart"></canvas></div></div>
+  </div>
+</div>
+
+<!-- SALES PAGE -->
+<div id="sales" class="page">
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="label">Total Revenue</div><div class="value" id="s-rev">₹0</div></div>
+    <div class="kpi-card"><div class="label">Transactions</div><div class="value" id="s-txn">0</div></div>
+    <div class="kpi-card"><div class="label">Avg Order</div><div class="value" id="s-avg">₹0</div></div>
+    <div class="kpi-card"><div class="label">Target Achieved</div><div class="value" id="s-target">0%</div></div>
+  </div>
+  <div class="chart-grid">
+    <div class="chart-card"><h3>Top 5 Sales Reps</h3><div class="chart-wrap"><canvas id="repChart"></canvas></div></div>
+    <div class="chart-card"><h3>Revenue by Category</h3><div class="chart-wrap"><canvas id="catChart"></canvas></div></div>
+  </div>
+</div>
+
+<!-- SERVICE PAGE -->
+<div id="service" class="page">
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="label">Total Tickets</div><div class="value" id="sv-total">0</div></div>
+    <div class="kpi-card"><div class="label">Open</div><div class="value" id="sv-open">0</div></div>
+    <div class="kpi-card"><div class="label">Resolution Rate</div><div class="value" id="sv-res">0%</div></div>
+    <div class="kpi-card"><div class="label">CSAT Score</div><div class="value" id="sv-csat">0</div></div>
+    <div class="kpi-card"><div class="label">SLA Compliance</div><div class="value" id="sv-sla">0%</div></div>
+    <div class="kpi-card"><div class="label">Avg TAT Days</div><div class="value" id="sv-tat">0</div></div>
+  </div>
+  <div class="chart-grid">
+    <div class="chart-card"><h3>Tickets by Priority</h3><div class="chart-wrap"><canvas id="priorityChart"></canvas></div></div>
+    <div class="chart-card"><h3>Ticket Status Funnel</h3><div class="chart-wrap"><canvas id="funnelChart"></canvas></div></div>
+  </div>
+</div>
+
+<!-- HR PAGE -->
+<div id="hr" class="page">
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="label">Total Employees</div><div class="value" id="h-total">0</div></div>
+    <div class="kpi-card"><div class="label">Active</div><div class="value" id="h-active">0</div></div>
+    <div class="kpi-card"><div class="label">Attrition Rate</div><div class="value" id="h-attr">0%</div></div>
+    <div class="kpi-card"><div class="label">Avg Salary</div><div class="value" id="h-sal">₹0</div></div>
+  </div>
+  <div class="chart-grid">
+    <div class="chart-card"><h3>Headcount by Department</h3><div class="chart-wrap"><canvas id="deptHRChart"></canvas></div></div>
+  </div>
+</div>
+
+<!-- FINANCE PAGE -->
+<div id="finance" class="page">
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="label">Total Income</div><div class="value" id="f-inc">₹0</div></div>
+    <div class="kpi-card"><div class="label">Total Expense</div><div class="value" id="f-exp">₹0</div></div>
+    <div class="kpi-card"><div class="label">Net Profit</div><div class="value" id="f-net">₹0</div></div>
+    <div class="kpi-card"><div class="label">Profit Margin</div><div class="value" id="f-margin">0%</div></div>
+  </div>
+  <div class="chart-grid">
+    <div class="chart-card"><h3>Income vs Expense by Month</h3><div class="chart-wrap"><canvas id="finChart"></canvas></div></div>
+  </div>
+</div>
+
+<!-- INVENTORY PAGE -->
+<div id="inventory" class="page">
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="label">Total SKUs</div><div class="value" id="i-sku">0</div></div>
+    <div class="kpi-card"><div class="label">Stock Value</div><div class="value" id="i-val">₹0</div></div>
+    <div class="kpi-card"><div class="label">Low Stock</div><div class="value" id="i-low">0</div></div>
+    <div class="kpi-card"><div class="label">Out of Stock</div><div class="value" id="i-oos">0</div></div>
+  </div>
+  <div class="chart-grid">
+    <div class="chart-card"><h3>Stock Status Distribution</h3><div class="chart-wrap"><canvas id="stockChart"></canvas></div></div>
+  </div>
+</div>
+
+<!-- PRODUCTION PAGE -->
+<div id="production" class="page">
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="label">Avg Efficiency</div><div class="value" id="p-eff">0%</div></div>
+    <div class="kpi-card"><div class="label">Total Defects</div><div class="value" id="p-def">0</div></div>
+    <div class="kpi-card"><div class="label">OEE</div><div class="value" id="p-oee">0%</div></div>
+    <div class="kpi-card"><div class="label">Downtime Hours</div><div class="value" id="p-down">0</div></div>
+  </div>
+  <div class="chart-grid">
+    <div class="chart-card"><h3>Efficiency by Shift</h3><div class="chart-wrap"><canvas id="shiftChart"></canvas></div></div>
+  </div>
+</div>
+
+<script>
+// ── Sample Data (replace with API/JSON from your backend) ─────
+const DATA = {
+  revenue: { months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], values: [420000,380000,510000,490000,620000,580000,710000,670000,590000,750000,680000,820000] },
+  regions: { labels: ['North','South','East','West','Central'], values: [820000,640000,720000,590000,430000] },
+  tickets: { labels: ['Open','In Progress','Resolved','Closed','Escalated'], values: [42,28,185,312,7] },
+  reps: { labels: ['Raj K','Priya S','Amit M','Sara L','Rahul P'], values: [245000,198000,187000,165000,142000] },
+  categories: { labels: ['Electronics','Software','Services','Hardware'], values: [480000,320000,215000,185000] },
+  priority: { labels: ['Critical','High','Medium','Low'], values: [18,47,185,124] },
+  deptHR: { labels: ['Sales','IT','HR','Finance','Operations','Production'], values: [45,32,18,24,38,62] },
+  finance: { months: ['Jan','Feb','Mar','Apr','May','Jun'], income: [580000,620000,540000,710000,690000,780000], expense: [420000,460000,410000,520000,510000,580000] },
+  stock: { labels: ['In Stock','Low Stock','Out of Stock'], values: [312,48,15] },
+  shifts: { labels: ['Morning','Afternoon','Night'], values: [88.4,85.2,81.7] }
+};
+
+const KPIs = {
+  revenue: '₹84.2L', health: '82.4', tickets: '42', profit: '₹18.6L', oos: '15', eff: '85.1%',
+  sales: { rev: '₹84.2L', txn: '1,248', avg: '₹6,750', target: '93%' },
+  service: { total: '574', open: '42', res: '87.5%', csat: '4.2', sla: '91%', tat: '2.4' },
+  hr: { total: '219', active: '204', attr: '6.8%', sal: '₹48,500' },
+  finance: { inc: '₹1.2Cr', exp: '₹88.4L', net: '₹31.6L', margin: '26.3%' },
+  inventory: { sku: '375', val: '₹2.4Cr', low: '48', oos: '15' },
+  production: { eff: '85.1%', def: '1,247', oee: '79.2%', down: '124' }
+};
+
+// ── Populate KPIs ─────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('kpi-revenue', KPIs.revenue); set('kpi-health', KPIs.health + '%'); set('kpi-tickets', KPIs.tickets);
+  set('kpi-profit', KPIs.profit); set('kpi-oos', KPIs.oos); set('kpi-eff', KPIs.eff);
+  set('s-rev', KPIs.sales.rev); set('s-txn', KPIs.sales.txn); set('s-avg', KPIs.sales.avg); set('s-target', KPIs.sales.target);
+  set('sv-total', KPIs.service.total); set('sv-open', KPIs.service.open); set('sv-res', KPIs.service.res);
+  set('sv-csat', KPIs.service.csat); set('sv-sla', KPIs.service.sla); set('sv-tat', KPIs.service.tat);
+  set('h-total', KPIs.hr.total); set('h-active', KPIs.hr.active); set('h-attr', KPIs.hr.attr); set('h-sal', KPIs.hr.sal);
+  set('f-inc', KPIs.finance.inc); set('f-exp', KPIs.finance.exp); set('f-net', KPIs.finance.net); set('f-margin', KPIs.finance.margin);
+  set('i-sku', KPIs.inventory.sku); set('i-val', KPIs.inventory.val); set('i-low', KPIs.inventory.low); set('i-oos', KPIs.inventory.oos);
+  set('p-eff', KPIs.production.eff); set('p-def', KPIs.production.def); set('p-oee', KPIs.production.oee); set('p-down', KPIs.production.down);
+  initCharts();
+  updateClock();
+  setInterval(updateClock, 1000);
+});
+
+// ── Charts ────────────────────────────────────────────────────
+function mkLine(id, labels, datasets) {
+  new Chart(document.getElementById(id), { type: 'line', data: { labels, datasets }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: datasets.length > 1 } } } });
+}
+function mkBar(id, labels, data, color = '#1565C0', label = '') {
+  new Chart(document.getElementById(id), { type: 'bar', data: { labels, datasets: [{ label, data, backgroundColor: color }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } });
+}
+function mkDoughnut(id, labels, data, colors) {
+  new Chart(document.getElementById(id), { type: 'doughnut', data: { labels, datasets: [{ data, backgroundColor: colors }] }, options: { responsive: true, maintainAspectRatio: false } });
+}
+
+function initCharts() {
+  mkLine('revenueChart', DATA.revenue.months, [{ label: 'Revenue', data: DATA.revenue.values, borderColor: '#1565C0', backgroundColor: 'rgba(21,101,192,0.1)', fill: true, tension: 0.4 }]);
+  mkBar('regionChart', DATA.regions.labels, DATA.regions.values, '#1976D2', 'Revenue');
+  mkDoughnut('ticketChart', DATA.tickets.labels, DATA.tickets.values, ['#ef5350','#ff9800','#66bb6a','#42a5f5','#ab47bc']);
+  new Chart(document.getElementById('deptChart'), { type: 'radar', data: { labels: ['Sales','Service','HR','Finance','Inventory','Production'], datasets: [{ label: 'Score', data: [93,87,82,89,91,85], backgroundColor: 'rgba(21,101,192,0.2)', borderColor: '#1565C0' }] }, options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100 } } } });
+  mkBar('repChart', DATA.reps.labels, DATA.reps.values, '#43a047', 'Revenue');
+  mkDoughnut('catChart', DATA.categories.labels, DATA.categories.values, ['#1565C0','#e65100','#1b5e20','#4a148c']);
+  mkDoughnut('priorityChart', DATA.priority.labels, DATA.priority.values, ['#c62828','#e65100','#f9a825','#2e7d32']);
+  mkBar('funnelChart', DATA.tickets.labels, DATA.tickets.values, '#0288d1', 'Tickets');
+  mkBar('deptHRChart', DATA.deptHR.labels, DATA.deptHR.values, '#1b5e20', 'Headcount');
+  new Chart(document.getElementById('finChart'), { type: 'bar', data: { labels: DATA.finance.months, datasets: [{ label: 'Income', data: DATA.finance.income, backgroundColor: '#43a047' }, { label: 'Expense', data: DATA.finance.expense, backgroundColor: '#e53935' }] }, options: { responsive: true, maintainAspectRatio: false } });
+  mkDoughnut('stockChart', DATA.stock.labels, DATA.stock.values, ['#43a047','#fb8c00','#e53935']);
+  mkBar('shiftChart', DATA.shifts.labels, DATA.shifts.values, '#546e7a', 'Efficiency %');
+}
+
+// ── Navigation ────────────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function updateClock() {
+  document.getElementById('clock').textContent = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+}
+</script>
+</body>
+</html>

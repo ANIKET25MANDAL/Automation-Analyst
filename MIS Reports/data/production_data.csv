@@ -1,0 +1,29 @@
+Date,Batch No,Product,Target Qty,Actual Qty,Defects,Efficiency %,Downtime (Hrs),Shift,Status
+2026-06-01,BTH-001,Product A,500,480,12,96.0,0.5,Morning,Completed
+2026-06-01,BTH-002,Product B,400,365,18,91.25,1.0,Afternoon,Completed
+2026-06-01,BTH-003,Product C,300,210,25,70.0,3.5,Night,Halted
+2026-06-02,BTH-004,Product A,500,492,8,98.4,0.0,Morning,Completed
+2026-06-02,BTH-005,Product B,400,382,10,95.5,0.5,Afternoon,Completed
+2026-06-02,BTH-006,Product D,250,240,6,96.0,1.0,Night,Completed
+2026-06-03,BTH-007,Product A,500,455,22,91.0,1.5,Morning,Completed
+2026-06-03,BTH-008,Product C,300,285,14,95.0,0.5,Afternoon,Completed
+2026-06-03,BTH-009,Product B,400,320,35,80.0,2.0,Night,Completed
+2026-06-04,BTH-010,Product D,250,245,5,98.0,0.0,Morning,Completed
+2026-06-04,BTH-011,Product A,500,430,28,86.0,2.5,Afternoon,Completed
+2026-06-04,BTH-012,Product C,300,180,42,60.0,5.0,Night,Halted
+2026-06-05,BTH-013,Product B,400,395,9,98.75,0.0,Morning,Completed
+2026-06-05,BTH-014,Product A,500,475,15,95.0,1.0,Afternoon,Completed
+2026-06-05,BTH-015,Product D,250,238,7,95.2,0.5,Night,Completed
+2026-06-06,BTH-016,Product A,500,488,11,97.6,0.5,Morning,Completed
+2026-06-06,BTH-017,Product B,400,350,20,87.5,2.0,Afternoon,Completed
+2026-06-06,BTH-018,Product C,300,295,8,98.3,0.0,Night,Completed
+2026-06-07,BTH-019,Product D,250,242,4,96.8,0.5,Morning,Completed
+2026-06-07,BTH-020,Product A,500,465,18,93.0,1.5,Afternoon,Completed
+2026-06-08,BTH-021,Product B,400,388,12,97.0,0.0,Morning,Completed
+2026-06-08,BTH-022,Product C,300,260,30,86.7,2.0,Afternoon,Completed
+2026-06-09,BTH-023,Product A,500,490,9,98.0,0.5,Morning,Completed
+2026-06-09,BTH-024,Product D,250,235,11,94.0,1.0,Afternoon,Completed
+2026-06-10,BTH-025,Product B,400,378,16,94.5,1.0,Morning,Completed
+2026-06-10,BTH-026,Product A,500,500,5,100.0,0.0,Afternoon,Completed
+2026-06-11,BTH-027,Product C,300,270,22,90.0,1.5,Morning,In Progress
+2026-06-11,BTH-028,Product D,250,0,0,0.0,4.0,Afternoon,Halted

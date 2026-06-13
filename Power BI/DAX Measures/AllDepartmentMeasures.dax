@@ -1,0 +1,262 @@
+// ============================================================
+// POWER BI DAX MEASURES - All Departments
+// Reference: Paste into Power BI Desktop DAX editor
+// ============================================================
+
+// ══════════════════════════════════════════
+// SALES MEASURES
+// ══════════════════════════════════════════
+
+Total Revenue = SUM(Sales[Total])
+
+Total Transactions = COUNTROWS(Sales)
+
+Avg Order Value = DIVIDE([Total Revenue], [Total Transactions], 0)
+
+Revenue MTD =
+CALCULATE([Total Revenue], DATESMTD(DateTable[Date]))
+
+Revenue YTD =
+CALCULATE([Total Revenue], DATESYTD(DateTable[Date]))
+
+Revenue Last Month =
+CALCULATE([Total Revenue],
+    DATEADD(LASTDATE(DateTable[Date]), -1, MONTH))
+
+Revenue MOM % =
+DIVIDE([Revenue MTD] - [Revenue Last Month], [Revenue Last Month], 0)
+
+Revenue YoY % =
+DIVIDE(
+    [Revenue YTD] - CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(DateTable[Date])),
+    CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(DateTable[Date])),
+    0
+)
+
+Top 5 Reps Revenue =
+CALCULATE([Total Revenue],
+    TOPN(5, ALL(Sales[Rep Name]), [Total Revenue], DESC))
+
+Sales Target Achieved % =
+DIVIDE([Total Revenue], SUM(SalesTarget[Target]), 0)
+
+Sales Achievement Status =
+SWITCH(TRUE(),
+    [Sales Target Achieved %] >= 1, "✅ Target Met",
+    [Sales Target Achieved %] >= 0.75, "⚠ Near Target",
+    "❌ Below Target"
+)
+
+Revenue by Region =
+SUMMARIZE(Sales, Sales[Region], "Revenue", [Total Revenue])
+
+Rolling 3M Revenue =
+CALCULATE([Total Revenue],
+    DATESINPERIOD(DateTable[Date], LASTDATE(DateTable[Date]), -3, MONTH))
+
+// ══════════════════════════════════════════
+// SERVICE MEASURES
+// ══════════════════════════════════════════
+
+Total Tickets = COUNTROWS(Service)
+
+Open Tickets =
+CALCULATE([Total Tickets], Service[Status] = "Open")
+
+Resolved Tickets =
+CALCULATE([Total Tickets], Service[Status] = "Resolved")
+
+Resolution Rate % =
+DIVIDE([Resolved Tickets], [Total Tickets], 0)
+
+Avg TAT Days =
+AVERAGE(Service[TAT (Days)])
+
+SLA Breached Tickets =
+CALCULATE([Total Tickets],
+    (Service[Priority] = "Critical" && Service[TAT (Days)] > 1) ||
+    (Service[Priority] = "High" && Service[TAT (Days)] > 2) ||
+    (Service[Priority] = "Medium" && Service[TAT (Days)] > 3))
+
+SLA Compliance % =
+1 - DIVIDE([SLA Breached Tickets], [Total Tickets], 0)
+
+CSAT Score =
+AVERAGEX(Service, VALUE(Service[Satisfaction]))
+
+Escalated Tickets =
+CALCULATE([Total Tickets], Service[Status] = "Escalated")
+
+Critical Open =
+CALCULATE([Total Tickets], Service[Priority] = "Critical", Service[Status] = "Open")
+
+// ══════════════════════════════════════════
+// HR MEASURES
+// ══════════════════════════════════════════
+
+Total Employees = COUNTROWS(HR)
+
+Active Employees =
+CALCULATE([Total Employees], HR[Status] = "Active")
+
+Inactive Employees =
+CALCULATE([Total Employees], HR[Status] <> "Active")
+
+Attrition Rate % =
+DIVIDE([Inactive Employees], [Total Employees], 0)
+
+Avg Salary =
+AVERAGEX(HR, HR[Salary])
+
+Total Payroll =
+SUMX(FILTER(HR, HR[Status] = "Active"), HR[Salary])
+
+Appraisals Due =
+CALCULATE([Total Employees],
+    HR[Appraisal Due] <= TODAY() + 30 &&
+    HR[Appraisal Due] >= TODAY())
+
+Low Leave Balance =
+CALCULATE([Total Employees],
+    HR[Leave Balance] < 3 && HR[Status] = "Active")
+
+Headcount by Dept =
+SUMMARIZE(HR, HR[Department], "Count", [Active Employees])
+
+// ══════════════════════════════════════════
+// FINANCE MEASURES
+// ══════════════════════════════════════════
+
+Total Income =
+CALCULATE(SUM(Finance[Net Amount]), Finance[Type] = "Income")
+
+Total Expense =
+CALCULATE(SUM(Finance[Net Amount]), Finance[Type] = "Expense")
+
+Net Profit =
+[Total Income] - [Total Expense]
+
+Profit Margin % =
+DIVIDE([Net Profit], [Total Income], 0)
+
+Income MTD =
+CALCULATE([Total Income], DATESMTD(DateTable[Date]))
+
+Expense MTD =
+CALCULATE([Total Expense], DATESMTD(DateTable[Date]))
+
+Net MTD =
+[Income MTD] - [Expense MTD]
+
+Pending Finance Approvals =
+CALCULATE(COUNTROWS(Finance), Finance[Status] = "Pending")
+
+Expense by Dept =
+CALCULATE([Total Expense], ALLEXCEPT(Finance, Finance[Department]))
+
+Income YTD =
+CALCULATE([Total Income], DATESYTD(DateTable[Date]))
+
+Expense YTD =
+CALCULATE([Total Expense], DATESYTD(DateTable[Date]))
+
+// ══════════════════════════════════════════
+// INVENTORY MEASURES
+// ══════════════════════════════════════════
+
+Total SKUs = COUNTROWS(Inventory)
+
+Total Stock Value =
+SUMX(Inventory, Inventory[Current Stock] * Inventory[Unit Cost])
+
+Low Stock Items =
+CALCULATE([Total SKUs],
+    Inventory[Current Stock] <= Inventory[Reorder Level] &&
+    Inventory[Current Stock] > 0)
+
+Out of Stock Items =
+CALCULATE([Total SKUs], Inventory[Current Stock] = 0)
+
+Stock Adequacy % =
+DIVIDE([Total SKUs] - [Out of Stock Items], [Total SKUs], 0)
+
+Avg Stock Turnover =
+DIVIDE(SUM(Inventory[Stock Out]), AVERAGE(Inventory[Current Stock]), 0)
+
+Inventory Health =
+SWITCH(TRUE(),
+    [Out of Stock Items] > 10, "🔴 Critical",
+    [Low Stock Items] > 20, "🟡 Warning",
+    "🟢 Healthy"
+)
+
+// ══════════════════════════════════════════
+// PRODUCTION MEASURES
+// ══════════════════════════════════════════
+
+Total Batches = COUNTROWS(Production)
+
+Avg Efficiency % =
+AVERAGE(Production[Efficiency %])
+
+Total Defects =
+SUM(Production[Defects])
+
+Defect Rate % =
+DIVIDE([Total Defects], SUM(Production[Actual Qty]), 0)
+
+Total Downtime Hours =
+SUM(Production[Downtime (Hrs)])
+
+Completed Batches =
+CALCULATE([Total Batches], Production[Status] = "Completed")
+
+Halted Batches =
+CALCULATE([Total Batches], Production[Status] = "Halted")
+
+OEE (Overall Equipment Effectiveness) =
+[Avg Efficiency %] * (1 - [Defect Rate %])
+
+Production Output Qty =
+SUM(Production[Actual Qty])
+
+Target vs Actual Variance =
+SUM(Production[Actual Qty]) - SUM(Production[Target Qty])
+
+// ══════════════════════════════════════════
+// MANAGEMENT KPI MEASURES
+// ══════════════════════════════════════════
+
+Overall Business Health Score =
+VAR sales_score = MIN([Sales Target Achieved %] * 40, 40)
+VAR service_score = [SLA Compliance %] * 20
+VAR inv_score = [Stock Adequacy %] * 20
+VAR prod_score = MIN([Avg Efficiency %] / 100 * 20, 20)
+RETURN ROUND(sales_score + service_score + inv_score + prod_score, 1)
+
+Business Health Label =
+SWITCH(TRUE(),
+    [Overall Business Health Score] >= 80, "🟢 Excellent",
+    [Overall Business Health Score] >= 60, "🟡 Good",
+    [Overall Business Health Score] >= 40, "🟠 Needs Improvement",
+    "🔴 Critical"
+)
+
+// ══════════════════════════════════════════
+// DATE TABLE (Calculated Table)
+// ══════════════════════════════════════════
+
+DateTable =
+ADDCOLUMNS(
+    CALENDAR(DATE(2020,1,1), DATE(2030,12,31)),
+    "Year", YEAR([Date]),
+    "Quarter", "Q" & FORMAT(CEILING(MONTH([Date])/3, 1), "0"),
+    "Month No", MONTH([Date]),
+    "Month Name", FORMAT([Date], "MMMM"),
+    "Month Short", FORMAT([Date], "MMM"),
+    "Week No", WEEKNUM([Date]),
+    "Day Name", FORMAT([Date], "dddd"),
+    "Is Weekday", IF(WEEKDAY([Date], 2) <= 5, "Weekday", "Weekend"),
+    "YearMonth", FORMAT([Date], "YYYY-MM"),
+    "Financial Year", IF(MONTH([Date]) >= 4, "FY" & YEAR([Date]) & "-" & RIGHT(YEAR([Date])+1,2), "FY" & YEAR([Date])-1 & "-" & RIGHT(YEAR([Date]),2))
+)

@@ -1,0 +1,94 @@
+// ============================================================
+// POWER BI ROW-LEVEL SECURITY (RLS) - DAX Filter Rules
+// Apply these in Power BI Desktop > Modeling > Manage Roles
+// ============================================================
+
+// ── ROLE: Sales_Rep ──────────────────────────────────────────
+// Table: Sales
+// Filter: Sales rep sees only their own data
+[Rep Name] = USERPRINCIPALNAME()
+
+// ── ROLE: Sales_Manager ──────────────────────────────────────
+// Table: Sales
+// Filter: Manager sees their region
+[Region] IN
+    CALCULATETABLE(
+        VALUES(UserRoles[Region]),
+        UserRoles[Email] = USERPRINCIPALNAME()
+    )
+
+// ── ROLE: HR_Officer ─────────────────────────────────────────
+// Table: HR
+// Filter: HR sees all departments but not salary
+// Note: Use column-level security in workspace settings for salary
+[Department] IN {"HR", "All"}
+
+// ── ROLE: HR_Manager ─────────────────────────────────────────
+// Table: HR
+// No filter - sees all employee records
+1 = 1
+
+// ── ROLE: Finance_Officer ────────────────────────────────────
+// Table: Finance
+// Filter: Sees own department transactions
+[Department] =
+    LOOKUPVALUE(
+        UserRoles[Department],
+        UserRoles[Email], USERPRINCIPALNAME()
+    )
+
+// ── ROLE: Finance_Manager ────────────────────────────────────
+// Table: Finance
+// No filter - full access
+1 = 1
+
+// ── ROLE: Department_Head ────────────────────────────────────
+// Table: Sales
+[Region] = LOOKUPVALUE(UserRoles[Region], UserRoles[Email], USERPRINCIPALNAME())
+
+// Table: HR
+[Department] = LOOKUPVALUE(UserRoles[Department], UserRoles[Email], USERPRINCIPALNAME())
+
+// Table: Finance
+[Department] = LOOKUPVALUE(UserRoles[Department], UserRoles[Email], USERPRINCIPALNAME())
+
+// ── ROLE: Service_Agent ──────────────────────────────────────
+// Table: Service
+[Assigned To] = USERPRINCIPALNAME()
+
+// ── ROLE: Production_Supervisor ──────────────────────────────
+// Table: Production
+[Shift] =
+    LOOKUPVALUE(
+        UserRoles[Shift],
+        UserRoles[Email], USERPRINCIPALNAME()
+    )
+
+// ── ROLE: Management ─────────────────────────────────────────
+// All Tables: Full access, no filter
+1 = 1
+
+// ── ROLE: Inventory_Manager ──────────────────────────────────
+// Table: Inventory
+[Category] IN
+    CALCULATETABLE(
+        VALUES(UserRoles[Category]),
+        UserRoles[Email] = USERPRINCIPALNAME()
+    )
+
+// ============================================================
+// UserRoles Reference Table Schema (create in Power BI or source)
+// Columns: Email | Department | Region | Shift | Category | Role
+// ============================================================
+
+// ── DYNAMIC RLS MEASURE (optional for auditing who sees what) ──
+Current User Role =
+LOOKUPVALUE(
+    UserRoles[Role],
+    UserRoles[Email], USERPRINCIPALNAME(),
+    "No Role Assigned"
+)
+
+// ── RLS TEST MEASURE (use in reports for testing) ─────────────
+RLS Test - Current User =
+"Logged in as: " & USERPRINCIPALNAME() & " | Role: " & [Current User Role]
