@@ -1,0 +1,38 @@
+# ================================================================
+# REQUIREMENTS - All Improvements
+# Install all: pip install -r requirements.txt
+# ================================================================
+
+# ── Core (Already Installed) ──────────────────────────────────
+pandas==2.0.0
+openpyxl==3.1.2
+numpy>=1.24.0
+
+# ── Improvement 1: Database ───────────────────────────────────
+sqlalchemy>=2.0.0
+pymysql>=1.1.0          # For MySQL
+psycopg2-binary>=2.9.0  # For PostgreSQL
+
+# ── Improvement 2: FastAPI Backend ───────────────────────────
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# ── Improvement 3: Security ───────────────────────────────────
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+python-dotenv>=1.0.0
+
+# ── Improvement 4: Machine Learning ──────────────────────────
+scikit-learn>=1.3.0
+
+# ── Improvement 5: Email ──────────────────────────────────────
+# Uses built-in smtplib — no extra install needed
+
+# ── Improvement 6: PDF Reports ───────────────────────────────
+reportlab>=4.0.0
+
+# ── Optional Extras ──────────────────────────────────────────
+requests>=2.31.0         # For API calls
+matplotlib>=3.7.0        # For chart images in reports
+seaborn>=0.12.0          # For styled plots
